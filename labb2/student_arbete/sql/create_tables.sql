@@ -51,3 +51,25 @@ CREATE TABLE Filmpersonal (
     namn VARCHAR(50) NOT NULL,
     PRIMARY KEY (filmpersonalID)
 );
+
+CREATE TABLE Uthyrning (
+    uthyrningsID INTEGER NOT NULL,
+    uthyrningsdatum DATE NOT NULL,
+    återlämningsdatum DATE NOT NULL,
+    faktiskt_återlämningsdatum DATE NULL,
+    filmnummer INTEGER NOT NULL,
+    medlemsnummer INTEGER NOT NULL,
+    PRIMARY KEY (uthyrningsID),
+    FOREIGN KEY (filmnummer) REFERENCES Film (filmnummer),
+    FOREIGN KEY (medlemsnummer) REFERENCES Medlem (medlemsnummer)
+
+);
+
+CREATE TABLE Betyg (
+    betygsID INTEGER NOT NULL,
+    betygsvärde INTEGER NOT NULL CHECK (betygsvärde >= 1 AND betygsvärde <=5),
+    betygsdatum DATE NOT NULL,
+    uthyrningsID INTEGER NOT NULL UNIQUE ,
+    PRIMARY KEY (betygsID),
+    FOREIGN KEY (uthyrningsID) REFERENCES Uthyrning (uthyrningsID) 
+);
