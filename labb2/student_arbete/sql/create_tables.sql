@@ -73,3 +73,46 @@ CREATE TABLE Betyg (
     PRIMARY KEY (betygsID),
     FOREIGN KEY (uthyrningsID) REFERENCES Uthyrning (uthyrningsID) 
 );
+
+CREATE TABLE erbjuder (
+    filmnummer INTEGER NOT NULL,
+    butiksnummer INTEGER NOT NULL,
+    hyllnamn VARCHAR(50) NOT NULL,
+    hyrpris INTEGER NOT NULL,
+    antal_kopior INTEGER NOT NULL,
+    PRIMARY KEY (filmnummer, butiksnummer),
+    FOREIGN KEY (filmnummer) REFERENCES Film (filmnummer),
+    FOREIGN KEY (butiksnummer) REFERENCES Butik (butiksnummer)
+
+);
+
+CREATE TABLE tillhör (
+    genreID INTEGER NOT NULL,
+    filmnummer INTEGER NOT NULL,
+    PRIMARY KEY (genreID,filmnummer),
+    FOREIGN KEY (genreID) REFERENCES Genre (genreID),
+    FOREIGN KEY (filmnummer) REFERENCES Film (filmnummer)
+
+);
+
+CREATE TABLE medverkar_i (
+    filmroll VARCHAR(50) NOT NULL,
+    filmpersonalID INTEGER NOT NULL,
+    filmnummer INTEGER NOT NULL,
+    PRIMARY KEY (filmroll, filmpersonalID, filmnummer),
+    FOREIGN KEY (filmpersonalID) REFERENCES Filmpersonal (filmpersonalID),
+    FOREIGN KEY (filmnummer) REFERENCES Film (filmnummer)
+
+);
+
+CREATE TABLE reserverar (
+    medlemsnummer INTEGER NOT NULL,
+    filmnummer INTEGER NOT NULL,
+    registreringsdatum DATE NOT NULL,
+    senast_önskat_datum DATE NOT NULL,
+    PRIMARY KEY (medlemsnummer, filmnummer, registreringsdatum),
+    FOREIGN KEY (medlemsnummer ) REFERENCES Medlem (medlemsnummer ),
+    FOREIGN KEY (filmnummer) REFERENCES Film (filmnummer)
+
+    
+);
